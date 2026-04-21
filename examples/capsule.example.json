@@ -1,0 +1,35 @@
+[
+  {
+    "type": "Capsule",
+    "id": "cap_20260421t143022_a1b2c3d4",
+    "gene": "gene_example_retry_api_timeout",
+    "trigger": ["log_error", "api_timeout"],
+    "summary": "Applied the retry-api-timeout gene on the payments.checkout handler; all 3 failing requests recovered within 2 retries.",
+    "confidence": 0.86,
+    "blast_radius": { "files": 2, "lines": 38 },
+    "outcome": { "status": "success", "score": 0.86 },
+    "success_reason": "Exponential backoff with jitter absorbed the upstream 2s outage without violating the idempotency contract.",
+    "env_fingerprint": {
+      "os": "linux-6.1",
+      "node": "20.11.1",
+      "key_deps": { "undici": "6.19.8" }
+    },
+    "source_type": "skill2gep_distillation",
+    "strategy": [
+      "Detect the timeout signal from the logged error and capture the request fingerprint",
+      "Retry with exponential backoff (initial 250ms, factor 2, max 5 attempts) while honoring any Retry-After header",
+      "Emit a structured metric on the final outcome so downstream dashboards reflect the retry",
+      "AVOID: blanket-retrying non-idempotent verbs (POST, PATCH) without an idempotency key",
+      "AVOID: using a fixed sleep between retries without jitter, which synchronizes bursts across clients"
+    ],
+    "content": "Ran 1 validation command. Modified src/http/retry.js and test/retry_api_timeout.test.js.",
+    "execution_trace": [
+      {
+        "step": 1,
+        "cmd": "node --test test/validators.test.js",
+        "exit": 0,
+        "stdout_tail": "# tests 6\n# pass 6\n# fail 0"
+      }
+    ]
+  }
+]

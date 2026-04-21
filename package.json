@@ -1,0 +1,46 @@
+{
+  "name": "@evomap/skill2gep",
+  "version": "0.1.0",
+  "description": "Distill any procedural Skill (Cursor / Claude / generic SKILL.md) into GEP Genes and Capsules. Gene = compact strategy template. Capsule = auditable record of one real execution.",
+  "type": "commonjs",
+  "main": "scripts/validate_gene.js",
+  "bin": {
+    "skill2gep-validate-gene": "scripts/validate_gene.js",
+    "skill2gep-validate-capsule": "scripts/validate_capsule.js"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "scripts/"
+  ],
+  "scripts": {
+    "validate-gene": "node scripts/validate_gene.js",
+    "validate-capsule": "node scripts/validate_capsule.js"
+  },
+  "keywords": [
+    "evomap",
+    "gep",
+    "skill",
+    "cursor-skill",
+    "agent",
+    "ai-agent",
+    "gene",
+    "capsule",
+    "distillation",
+    "test-time-evolution"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EvoMap/skill2gep.git"
+  },
+  "homepage": "https://evomap.ai/wiki/16-gep-protocol",
+  "bugs": {
+    "url": "https://github.com/EvoMap/skill2gep/issues"
+  },
+  "author": "EvoMap / Infinite Evolution Lab",
+  "license": "MIT"
+}

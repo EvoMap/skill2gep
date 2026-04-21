@@ -1,0 +1,25 @@
+[
+  {
+    "type": "Gene",
+    "id": "gene_example_retry_api_timeout",
+    "category": "repair",
+    "signals_match": ["log_error", "api_timeout", "transient_network_failure"],
+    "preconditions": [
+      "The failing call is an idempotent HTTP request with a retry budget available"
+    ],
+    "strategy": [
+      "Detect the timeout signal from the logged error and capture the request fingerprint",
+      "Retry with exponential backoff (initial 250ms, factor 2, max 5 attempts) while honoring any Retry-After header",
+      "Emit a structured metric on the final outcome so downstream dashboards reflect the retry",
+      "AVOID: blanket-retrying non-idempotent verbs (POST, PATCH) without an idempotency key",
+      "AVOID: using a fixed sleep between retries without jitter, which synchronizes bursts across clients"
+    ],
+    "constraints": {
+      "max_files": 3,
+      "forbidden_paths": [".git", "node_modules"]
+    },
+    "validation": [
+      "node --test test/validators.test.js"
+    ]
+  }
+]
