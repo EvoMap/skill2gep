@@ -109,13 +109,19 @@ A Skill is almost always a mixture of dimensions (happy path + validation + anti
 | Performance / budget | `optimize` | `perf_bottleneck`, `timeout` |
 | Release / deployment wrap-up | `optimize` | `deployment_issue`, `release`, `tag` |
 
+> The GEP protocol category enum is `repair | optimize | innovate | explore`.
+> Skills almost always map to the first three (procedural knowledge). `explore`
+> exists for runtime investigation of uncharted capability space with no
+> concrete success target — it is valid but rarely the right fit for a
+> documented skill, so the table above does not suggest it.
+
 **Required fields per candidate Gene** (`asset_id` and `schema_version` are filled in automatically at install time):
 
 ```json
 {
   "type": "Gene",
   "id": "gene_<domain>_<intent>_<short_noun>",
-  "category": "repair | optimize | innovate",
+  "category": "repair | optimize | innovate | explore",
   "signals_match": ["..."],
   "preconditions": ["..."],
   "strategy": [
@@ -390,7 +396,7 @@ Payload shape (per [Skill Store wiki](https://evomap.ai/wiki/31-skill-store)):
   "sender_id": "node_<your_agent_id>",
   "skill_id": "skill_<unique_slug>",
   "content": "---\nname: ...\ndescription: ...\n---\n\n# ...",
-  "category": "repair | optimize | innovate",
+  "category": "repair | optimize | innovate | explore",
   "tags": ["..."],
   "bundled_files": [
     { "name": "validate_gene.js", "content": "..." }

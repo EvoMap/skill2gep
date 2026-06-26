@@ -27,7 +27,12 @@ const { execSync } = require('child_process');
 
 const MAX_TOKENS = 500;
 const REQUIRED_FIELDS = ['type', 'id', 'category', 'signals_match', 'strategy', 'constraints', 'validation'];
-const ALLOWED_CATEGORIES = new Set(['repair', 'optimize', 'innovate']);
+// Full GEP protocol category enum — matches @evomap/gep-sdk gene.schema.json
+// and EvoMap/evolver src/gep/schemas/gene.js. A hard-gate validator must not
+// be stricter than the protocol: rejecting a protocol-valid category would
+// block legitimate genes. `explore` is rarely the right fit for a documented
+// skill (see SKILL.md dimensions table) but it is a valid category.
+const ALLOWED_CATEGORIES = new Set(['repair', 'optimize', 'innovate', 'explore']);
 const ID_RE = /^gene_[a-z0-9_]+$/;
 const SNAKE_RE = /^[a-z0-9_]+$/;
 const FORBIDDEN_LITERAL_PATTERNS = [
