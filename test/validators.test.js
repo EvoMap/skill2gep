@@ -29,6 +29,46 @@ test('validate_gene accepts the bundled example gene', () => {
   assert.match(res.stdout, /Schema \+ dry-run checks passed/);
 });
 
+test('validate_gene accepts category "explore" (full GEP protocol enum)', () => {
+  // explore is a valid GEP category (gep-sdk gene.schema.json / evolver). The
+  // hard-gate must not be stricter than the protocol and reject it.
+  const genes = [
+    {
+      type: 'Gene',
+      id: 'gene_explore_uncharted_space',
+      category: 'explore',
+      signals_match: ['novel_task', 'no_prior_capsule'],
+      preconditions: ['no matching gene exists'],
+      strategy: ['Probe a new approach', 'AVOID: assuming a known recipe applies'],
+      constraints: { max_files: 1, forbidden_paths: ['.git'] },
+      validation: ['node --check scripts/validate_gene.js'],
+    },
+  ];
+  const p = writeTemp('explore_gene.json', genes);
+  const res = run(GENE_VALIDATOR, [p]);
+  assert.strictEqual(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Schema \+ dry-run checks passed/);
+});
+
+test('validate_gene rejects an unknown category', () => {
+  const bad = [
+    {
+      type: 'Gene',
+      id: 'gene_bad_category',
+      category: 'knowledge_reference',
+      signals_match: ['log_error'],
+      preconditions: ['x'],
+      strategy: ['Do a thing', 'AVOID: bad stuff'],
+      constraints: { max_files: 1, forbidden_paths: ['.git'] },
+      validation: ['node --check scripts/validate_gene.js'],
+    },
+  ];
+  const p = writeTemp('bad_category_gene.json', bad);
+  const res = run(GENE_VALIDATOR, [p]);
+  assert.strictEqual(res.status, 1);
+  assert.match(res.stderr, /category must be one of/);
+});
+
 test('validate_gene rejects a gene with a no-op validation command', () => {
   const bad = [
     {

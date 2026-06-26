@@ -16,7 +16,8 @@
   ],
   "scripts": {
     "validate-gene": "node scripts/validate_gene.js",
-    "validate-capsule": "node scripts/validate_capsule.js"
+    "validate-capsule": "node scripts/validate_capsule.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [
     "evomap",
